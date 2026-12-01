@@ -100,25 +100,32 @@ if (contato) {
   });
 }
 
+// login guarda o formulário da página Entrar, quando ele estiver presente.
 const login = document.querySelector('#form-login');
 
 if (login) {
+  // codigo é o campo digitável. retorno é o parágrafo onde aparece a resposta.
   const codigo = document.querySelector('#codigo');
   const retorno = login.querySelector('.retorno');
+
+  // Quando a pessoa volta a digitar, limpa a mensagem e a marcação de erro.
   login.addEventListener('input', () => {
     retorno.textContent = '';
     codigo.removeAttribute('aria-invalid');
   });
 
   login.addEventListener('submit', evento => {
+    // evento representa o envio. A demonstração trata o formulário no navegador.
     evento.preventDefault();
     if (codigo.value !== 'pata123') {
+      // Avisa sobre o erro e leva o foco de volta ao campo de código.
       retorno.textContent = 'Código incorreto. Digite pata123 para experimentar.';
       codigo.setAttribute('aria-invalid', 'true');
       codigo.focus();
       return;
     }
 
+    // Com o código correto, limpa os campos e confirma a demonstração.
     login.reset();
     retorno.textContent = 'Login demonstrativo concluído.';
   });

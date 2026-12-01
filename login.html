@@ -1,17 +1,27 @@
 <!doctype html>
 <html lang="pt-BR" data-bs-theme="light">
 <head>
+  <!-- Define a codificação, prepara a página para telas pequenas e dá nome à aba. -->
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Entrar | Pata &amp; Afeto</title>
+
+  <!-- O Bootstrap oferece estilos prontos. O CSS do projeto aplica a identidade visual. -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
   <link rel="stylesheet" href="css/style.css">
+
+  <!-- Lê o tema e o tamanho da fonte antes de exibir a página. -->
   <script src="js/preferencias.js"></script>
+
+  <!-- Os scripts com defer aguardam o navegador terminar de ler o HTML. -->
   <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
   <script defer src="js/script.js"></script>
 </head>
 <body>
+<!-- Atalho de teclado que leva direto ao conteúdo principal da página. -->
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<!-- O cabeçalho reúne a marca, o menu de navegação e as opções de acessibilidade. -->
 <header class="barra">
   <div class="container barra-interna">
     <a class="marca" href="index.html"><span aria-hidden="true">🐾</span> Pata &amp; Afeto</a>
@@ -21,10 +31,15 @@
       <a href="index.html#contato">Contato</a>
       <a href="login.html">Entrar</a>
     </nav>
+
+    <!-- details abre ou fecha o painel. summary é o título em que a pessoa clica. -->
     <details class="preferencias">
       <summary>Acessibilidade</summary>
       <div class="painel">
+        <!-- aria-pressed informa se um botão de opção está ativo. -->
         <button type="button" class="botao secundario" id="tema" aria-pressed="false">Modo escuro</button>
+
+        <!-- fieldset agrupa as opções de fonte. legend dá um nome ao grupo. -->
         <fieldset>
           <legend>Tamanho da fonte</legend>
           <button type="button" class="botao secundario" data-fonte="normal" aria-pressed="true">Padrão</button>
@@ -35,17 +50,35 @@
     </details>
   </div>
 </header>
+
+<!-- main identifica o conteúdo principal. tabindex permite que o atalho leve o foco até aqui. -->
 <main id="conteudo" class="secao container login" tabindex="-1">
   <a href="index.html">← Voltar ao início</a>
   <h1>Entrar</h1>
   <p id="ajuda-login">Área demonstrativa. Use um e-mail fictício e o código <strong>pata123</strong>.</p>
+
+  <!-- O JavaScript encontra o formulário pelo id form-login.
+       aria-describedby associa as instruções acima ao formulário. -->
   <form class="cartao formulario" id="form-login" aria-describedby="ajuda-login">
-    <label for="email-login">E-mail</label><input id="email-login" type="email" autocomplete="off" maxlength="150" required>
-    <label for="codigo">Código de demonstração</label><input id="codigo" type="password" autocomplete="off" maxlength="50" required>
+    <!-- O for da label aponta para o id do campo. required exige o preenchimento.
+         type="email" pede que o navegador confira o formato do e-mail. -->
+    <label for="email-login">E-mail</label><input
+      id="email-login" type="email" autocomplete="off" maxlength="150" required>
+
+    <!-- type="password" esconde os caracteres enquanto a pessoa digita.
+         O JavaScript lê o valor pelo id codigo. -->
+    <label for="codigo">Código de demonstração</label><input
+      id="codigo" type="password" autocomplete="off" maxlength="50" required>
+
+    <!-- submit aciona a validação e o envio do formulário. -->
     <button class="botao" type="submit">Entrar na demonstração</button>
+
+    <!-- O JavaScript escreve aqui o resultado. role="status" ajuda a anunciar a mensagem. -->
     <p class="retorno" role="status"></p>
   </form>
 </main>
+
+<!-- O rodapé reúne a identificação do projeto e os links de contato e código. -->
 <footer class="rodape">
   <div class="container">
     <a class="marca" href="index.html">Pata &amp; Afeto</a>
